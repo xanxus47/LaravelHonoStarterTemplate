@@ -29,7 +29,7 @@ app.get('/api/v1/ui', swaggerUI({ url: '/api/v1/doc' }));
 
 app.onError((err, c) => {
   if (err instanceof AppError) {
-    return fail(c, err.code, err.message, err.status);
+    return fail(c, err.code, err.message, err.status, err.details);
   }
 
   if (err instanceof HTTPException) {
@@ -38,7 +38,13 @@ app.onError((err, c) => {
 
   const mappedPgError = mapPostgresError(err);
   if (mappedPgError) {
-    return fail(c, mappedPgError.code, mappedPgError.message, mappedPgError.status);
+    return fail(
+      c,
+      mappedPgError.code,
+      mappedPgError.message,
+      mappedPgError.status,
+      mappedPgError.details
+    );
   }
 
   console.error('Unhandled error:', err);
