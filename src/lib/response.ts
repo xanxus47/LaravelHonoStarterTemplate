@@ -41,7 +41,8 @@ export function fail(
   c: Context,
   code: string,
   message: string,
-  status: ContentfulStatusCode = 400
+  status: ContentfulStatusCode = 400,
+  details?: unknown
 ) {
   return c.json(
     {
@@ -49,6 +50,7 @@ export function fail(
       error: {
         code,
         message,
+        ...(details !== undefined ? { details } : {}),
       },
     },
     status
